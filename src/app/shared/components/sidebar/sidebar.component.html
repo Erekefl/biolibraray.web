@@ -1,0 +1,30 @@
+<p-sidebar
+  [(visible)]="sidebarVisible"
+  [modal]="false"
+  [styleClass]="'sidebar'"
+  [showCloseIcon]="false"
+  (onHide)="emitVisibilityChange(false)"
+  (onShow)="emitVisibilityChange(true)"
+>
+  <ng-template pTemplate="header">
+    <div class="w-full flex align-items-center justify-content-center">
+      <img
+        src="assets/images/logo.png"
+        alt="logo"
+        class="w-full h-6rem object-contain"
+        style="width: 100%; height: 6rem; object-fit: contain"
+      />
+    </div>
+  </ng-template>
+  <div class="h-full flex flex-column">
+    <div class="card flex flex-column flex-grow-1">
+      <p-panelMenu [model]="items()" styleClass="w-full md:w-20rem" />
+    </div>
+    <div class="align-self-center font-italic font-light text-sm">
+      &#169; 2025 - AstraWeb {{ appVersion }}.0
+    </div>
+  </div>
+</p-sidebar>
+<div class="sidebar-buttons">
+  <button>Sidebar Button</button>
+</div>

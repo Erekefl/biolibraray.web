@@ -1,0 +1,10 @@
+::ng-deep .sidebar {
+  width: 360px !important;
+}
+
+.sidebar-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}

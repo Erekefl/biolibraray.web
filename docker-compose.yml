@@ -1,0 +1,14 @@
+services:
+  backend:
+    container_name: astra-web
+    image: astra-web-local:latest
+    ports:
+      - 80:80
+    environment:
+      - POSTGRES_HOST=postgres
+    networks:
+      - backend_network
+
+networks:
+  backend_network:
+    external: true

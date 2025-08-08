@@ -1,0 +1,23 @@
+.shifted-content {
+  margin-left: 360px;
+}
+
+.main-container {
+  transition: margin-left 0.3s ease;
+  padding: 10px;
+  margin-top: 30px;
+}
+
+.chat-bot-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: 1rem 0;
+}

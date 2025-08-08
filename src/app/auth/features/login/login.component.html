@@ -1,0 +1,47 @@
+<div class="form-container">
+  <div class="form-card">
+    <h2>Войти в личный кабинет</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <div class="input-container">
+          <input
+            type="text"
+            formControlName="username"
+            placeholder="Username"
+            class="w-full"
+            pInputText
+          />
+          <i class="pi pi-user field-icon"></i>
+        </div>
+      </div>
+      <div class="form-field">
+        <div class="input-container">
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="Password"
+            class="w-full"
+            pInputText
+          />
+          <i class="pi pi-lock field-icon"></i>
+        </div>
+      </div>
+      <div class="form-field">
+        <button
+          pButton
+          type="submit"
+          label="Войти"
+          [disabled]="loginForm.invalid || authStore.isLoading()"
+          class="w-full"
+        ></button>
+      </div>
+        <div id="google-button"></div>
+      <div class="form-footer">
+        <p>
+          Нет аккаунта?
+          <a (click)="redirectToRegister()">Зарегистрироваться</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

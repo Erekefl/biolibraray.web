@@ -1,0 +1,41 @@
+.header-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 2rem;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+:host ::ng-deep {
+  .p-button.p-button-text {
+    color: #4f46e5;
+
+    &:enabled:hover {
+      background: rgba(79, 70, 229, 0.04);
+      color: #4338ca;
+    }
+  }
+
+  .p-button.p-button-outlined {
+    color: #4f46e5;
+    border-color: #4f46e5;
+
+    &:enabled:hover {
+      background: rgba(79, 70, 229, 0.04);
+      color: #4338ca;
+      border-color: #4338ca;
+    }
+  }
+}

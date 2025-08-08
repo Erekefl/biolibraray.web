@@ -1,0 +1,31 @@
+image: node:20
+
+stages:
+    - build
+    - deploy
+
+cache:
+    paths:
+        - node_modules/
+
+before_script:
+    - npm ci
+
+build:
+    stage: build
+    script:
+        - npm run build --prod
+    artifacts:
+        paths:
+            - dist/
+
+deploy:
+    stage: deploy
+    only:
+        - main
+    script:
+        - mkdir -p ~/.ssh
+        - echo $SSH_PRIVATE_KEY | base64 -d > ~/.ssh/id_rsa
+        - chmod 600 ~/.ssh/id_rsa
+        - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "rm -rf $WORK_DIR/*"
+        - scp -r dist/* $SSH_USER@$SSH_HOST:$WORK_DIR

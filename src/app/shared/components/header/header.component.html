@@ -1,0 +1,31 @@
+<div class="header-container">
+  <div class="auth-buttons" *ngIf="!authStore.isAuthenticated()">
+    <button
+      pButton
+      pRipple
+      type="button"
+      label="Войти"
+      class="p-button-outlined"
+      (click)="redirectToLogin()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      label="Зарегистрироваться"
+      class="p-button-outlined"
+      (click)="redirectToRegister()"
+    ></button>
+  </div>
+
+  <div class="auth-buttons" *ngIf="authStore.isAuthenticated()">
+    <button
+      pButton
+      pRipple
+      type="button"
+      label="Выйти"
+      class="p-button-outlined"
+      (click)="logout()"
+    ></button>
+  </div>
+</div>
