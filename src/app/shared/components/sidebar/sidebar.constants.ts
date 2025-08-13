@@ -14,7 +14,6 @@ export class SideBarConstants {
         label: 'Users',
         icon: 'pi pi-users',
         routerLink: ['/user'],
-        visible: RoleUtils.isAdmin(roles)
       }
     ];
   }
