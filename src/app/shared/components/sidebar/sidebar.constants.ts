@@ -1,7 +1,9 @@
 import { MenuItem } from 'primeng/api';
+import {RoleUtils} from "@/shared/utils/role-utils";
+import {Role} from "@/shared/interfaces/user";
 
 export class SideBarConstants {
-  static getMenuItems(): MenuItem[] {
+  public static getMenuItems(roles: Role[] = []): MenuItem[]{
     return [
       {
         label: 'Home',
@@ -11,7 +13,8 @@ export class SideBarConstants {
       {
         label: 'Users',
         icon: 'pi pi-users',
-        routerLink: ['/user']
+        routerLink: ['/user'],
+        visible: RoleUtils.isAdmin(roles)
       }
     ];
   }

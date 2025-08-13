@@ -7,4 +7,10 @@ export interface User {
     createdAt: Date
     updatedAt: Date
     emailConfirmed: boolean
+    roles: Role[];
+}
+
+export interface Role {
+    id: string;
+    name: string;
 }
