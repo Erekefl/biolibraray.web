@@ -13,7 +13,7 @@
             [outlined]="outlined"
     />
     <p-buttonGroup *ngIf="control.value">
-        <p-button [label]="control.value.fileName"
+        <p-button [label]="control.value.name"
                   outlined size="small"
                   (click)="downloadFile(control.value.id)" />
         <p-button icon="pi pi-trash" severity="danger"
