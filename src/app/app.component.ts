@@ -14,9 +14,7 @@ import { SidebarModule } from './shared/components/sidebar/sidebar.module';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
-  title = 'ozimiz-math';
   readonly authStore = inject(AuthStore);
-  sidebarVisible = true;
   constructor(private authService: AuthService) {}
 
   ngOnInit() {

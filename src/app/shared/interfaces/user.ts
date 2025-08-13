@@ -4,10 +4,13 @@ export interface User {
     email: string
     phoneNumber: string
     bonus: number
-    problemCount: number
-    answerCount: number
-    topicCount: number
     createdAt: Date
     updatedAt: Date
     emailConfirmed: boolean
+    roles: Role[];
+}
+
+export interface Role {
+    id: string;
+    name: string;
 }
