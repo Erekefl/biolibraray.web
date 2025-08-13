@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<app-sidebar (visibilityChange)="sidebarVisible = $event"></app-sidebar>
+<div class="main-container" [ngClass]="{ 'shifted-content': sidebarVisible }">
+    <router-outlet></router-outlet>
+    <footer class="footer">
+        <div class="chat-bot-wrapper"></div>
+    </footer>
+    <div class="button-container"></div>
+</div>

@@ -1,4 +1,9 @@
 <p-card header="Пользователи">
+    <p-button
+        label="Создать"
+        icon="pi pi-plus"
+        (onClick)="onCreate()"
+    />
     <p-table
             [value]="users"
             [rowHover]="true"
@@ -37,13 +42,7 @@
                             styleClass="p-button-sm w-2rem h-2rem"
                             pTooltip="Редактировать"
                             tooltipPosition="top"
-                        />
-                        <p-button
-                            icon="pi pi-eye"
-                            styleClass="p-button-sm w-2rem h-2rem"
-                            pTooltip="Просмотр"
-                            tooltipPosition="top"
-                            (click)="onView(user.id)"
+                            (onClick)="onUpdate(user.id)"
                         />
                     </div>
                 </td>

@@ -6,7 +6,7 @@ import { UploadFile } from '../interfaces/upload-file';
   providedIn: 'root'
 })
 export class UploadService extends BaseService {
-  apiUrl = '/api/uploads';
+  apiUrl = '/api/upload';
 
   uploadFile(file: File) {
     const formData = new FormData();

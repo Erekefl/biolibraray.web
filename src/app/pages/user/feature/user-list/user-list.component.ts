@@ -26,7 +26,11 @@ export class UserListComponent implements OnInit {
         console.log(userId, event);
     }
 
-    onView(userId: string) {
-        this.router.navigate(['user/profile', userId]);
+    onCreate() {
+        this.router.navigate(['user', 'add']);
+    }
+
+    onUpdate(userId: string) {
+        this.router.navigate(['user/edit', userId]);
     }
 }

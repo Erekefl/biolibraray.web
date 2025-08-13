@@ -4,9 +4,6 @@ export interface User {
     email: string
     phoneNumber: string
     bonus: number
-    problemCount: number
-    answerCount: number
-    topicCount: number
     createdAt: Date
     updatedAt: Date
     emailConfirmed: boolean
