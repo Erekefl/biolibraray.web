@@ -44,6 +44,14 @@
                             tooltipPosition="top"
                             (onClick)="onUpdate(user.id)"
                         />
+                        <p-button
+                                icon="pi pi-trash"
+                                severity="danger"
+                                styleClass="p-button-sm w-2rem h-2rem"
+                                pTooltip="Удалить"
+                                tooltipPosition="top"
+                                (onClick)="onDelete(user.id)"
+                        />
                     </div>
                 </td>
             </tr>

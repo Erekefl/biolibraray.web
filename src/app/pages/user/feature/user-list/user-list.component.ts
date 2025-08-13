@@ -33,4 +33,10 @@ export class UserListComponent implements OnInit {
     onUpdate(userId: string) {
         this.router.navigate(['user/edit', userId]);
     }
+
+    onDelete(userId: string) {
+        this.service.deleteUser(userId).subscribe(() => {
+            this.users = this.users.filter(user => user.id !== userId);
+        })
+    }
 }

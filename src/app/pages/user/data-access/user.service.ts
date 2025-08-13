@@ -27,4 +27,8 @@ export class UserService extends BaseService {
     updateUser(id: string, user: Partial<Partial<User>>) {
         return this.put<User>(`${this.apiUrl}/${id}`, user);
     }
+
+    deleteUser(id: string) {
+        return this.delete<void>(`${this.apiUrl}/${id}`);
+    }
 }
