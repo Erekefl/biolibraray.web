@@ -1,7 +1,7 @@
 services:
   backend:
-    container_name: astra-web
-    image: astra-web-local:latest
+    container_name: biolibrary-web
+    image: biolibrary-web-local:latest
     ports:
       - 80:80
     environment:
