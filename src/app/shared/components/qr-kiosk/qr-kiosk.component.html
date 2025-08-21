@@ -1,0 +1,81 @@
+<div class="qr-kiosk-container">
+  <p-card styleClass="qr-card">
+    <ng-template pTemplate="content">
+      <div class="qr-content">
+        <div *ngIf="isLoading" class="loading-container">
+          <p-progressSpinner></p-progressSpinner>
+          <p>Инициализация терминала...</p>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-container">
+          <p-message severity="error" [text]="errorMessage"></p-message>
+        </div>
+
+        <div *ngIf="!isLoading && !errorMessage" class="main-content">
+          <div class="status-section">
+            <p-message 
+              [severity]="getStatusSeverity()" 
+              [text]="getStatusText()">
+            </p-message>
+          </div>
+
+          <div *ngIf="qrCodeDataUrl && sessionInfo?.status === 'Pending'" class="qr-section">
+            <div class="qr-code-container">
+              <img [src]="qrCodeDataUrl" alt="QR Code" class="qr-code-image">
+            </div>
+            <div class="qr-instructions">
+              <p>Отсканируйте QR-код мобильным приложением</p>
+              <p class="timer">Время ожидания: {{ formatTime(timeLeft) }}</p>
+            </div>
+          </div>
+
+          <div *ngIf="sessionInfo?.status === 'Success'" class="success-section">
+            <div class="success-animation">
+              <i class="pi pi-check-circle success-icon"></i>
+              <h3>QR-код отсканирован!</h3>
+              <p>Обработка авторизации...</p>
+            </div>
+          </div>
+
+          <div *ngIf="sessionInfo?.status === 'Used' && sessionInfo?.user" class="user-section">
+            <div class="user-info">
+              <i class="pi pi-user user-icon"></i>
+              <h3>Добро пожаловать!</h3>
+              <div class="user-details">
+                <p><strong>Имя:</strong> {{ sessionInfo.user.userName }}</p>
+                <p><strong>Email:</strong> {{ sessionInfo.user.email }}</p>
+                <p><strong>Face Upload ID:</strong> {{ sessionInfo.user.faceUploadId }}</p>
+              </div>
+              <p class="session-id">Сессия: {{ sessionId }}</p>
+            </div>
+          </div>
+
+          <div *ngIf="sessionInfo?.status === 'Expired'" class="expired-section">
+            <div class="expired-animation">
+              <i class="pi pi-clock expired-icon"></i>
+              <h3>Время ожидания истекло</h3>
+              <p>Создание новой сессии...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+      <div class="card-footer">
+        <div class="session-info">
+          <span *ngIf="sessionId">ID сессии: {{ sessionId }}</span>
+        </div>
+        <div class="actions">
+          <p-button 
+            label="Сгенерировать новый QR" 
+            icon="pi pi-refresh" 
+            severity="secondary"
+            (onClick)="resetSession()"
+            [disabled]="isLoading || (!isGenerateEnabled())">
+          </p-button>
+        </div>
+      </div>
+    </ng-template>
+  </p-card>
+</div>

@@ -1,0 +1,17 @@
+<div class="qr-demo-container">
+  <div class="demo-content">
+    <p-tabView (onChange)="onTabChange($event)" [activeIndex]="activeTabIndex">
+      <p-tabPanel header="Терминал (Киоск)" leftIcon="pi pi-desktop">
+        <div class="tab-content">
+          <app-qr-kiosk></app-qr-kiosk>
+        </div>
+      </p-tabPanel>
+
+      <p-tabPanel header="Мобильное приложение" leftIcon="pi pi-mobile">
+        <div class="tab-content">
+          <app-qr-scanner></app-qr-scanner>
+        </div>
+      </p-tabPanel>
+    </p-tabView>
+  </div>
+</div>
