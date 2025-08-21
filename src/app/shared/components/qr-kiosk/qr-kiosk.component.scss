@@ -1,0 +1,330 @@
+.qr-kiosk-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  .qr-card {
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+
+    ::ng-deep .p-card {
+      border: none;
+      box-shadow: none;
+    }
+
+    ::ng-deep .p-card-header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 16px 16px 0 0;
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h2 {
+          margin: 0;
+          font-size: 1.5rem;
+          font-weight: 600;
+        }
+
+        .connection-status {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 0.9rem;
+
+          i {
+            font-size: 1.1rem;
+          }
+
+          .pi-wifi {
+            color: #10b981;
+          }
+
+          .pi-wifi-slash {
+            color: #ef4444;
+          }
+        }
+      }
+    }
+
+    ::ng-deep .p-card-body {
+      padding: 30px;
+    }
+
+    ::ng-deep .p-card-footer {
+      background: #f8fafc;
+      padding: 20px;
+      border-top: 1px solid #e2e8f0;
+      border-radius: 0 0 16px 16px;
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .session-info {
+          font-size: 0.8rem;
+          color: #64748b;
+          font-family: monospace;
+        }
+
+        .actions {
+          display: flex;
+          gap: 10px;
+        }
+      }
+    }
+  }
+
+  .qr-content {
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 40px 0;
+
+      p {
+        margin: 0;
+        color: #64748b;
+        font-size: 1.1rem;
+      }
+    }
+
+    .error-container {
+      margin: 20px 0;
+    }
+
+    .main-content {
+      .status-section {
+        margin-bottom: 30px;
+      }
+
+      .qr-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+
+        .qr-code-container {
+          background: white;
+          padding: 20px;
+          border-radius: 12px;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+          border: 2px solid #e2e8f0;
+
+          .qr-code-image {
+            width: 300px;
+            height: 300px;
+            display: block;
+          }
+        }
+
+        .qr-instructions {
+          text-align: center;
+
+          p {
+            margin: 0 0 10px 0;
+            color: #374151;
+            font-size: 1.1rem;
+
+            &.timer {
+              font-size: 1.2rem;
+              font-weight: 600;
+              color: #059669;
+              font-family: monospace;
+            }
+          }
+        }
+      }
+
+      .success-section {
+        display: flex;
+        justify-content: center;
+        padding: 40px 0;
+
+        .success-animation {
+          text-align: center;
+          animation: fadeInUp 0.5s ease-out;
+
+          .success-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+          }
+
+          h3 {
+            margin: 0 0 10px 0;
+            color: #059669;
+            font-size: 1.5rem;
+          }
+
+          p {
+            margin: 0;
+            color: #64748b;
+            font-size: 1.1rem;
+          }
+        }
+      }
+
+      .user-section {
+        display: flex;
+        justify-content: center;
+        padding: 40px 0;
+
+        .user-info {
+          text-align: center;
+          animation: fadeInUp 0.5s ease-out;
+
+          .user-icon {
+            font-size: 4rem;
+            color: #3b82f6;
+            margin-bottom: 20px;
+          }
+
+          h3 {
+            margin: 0 0 20px 0;
+            color: #1f2937;
+            font-size: 1.5rem;
+          }
+
+          .user-details {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+
+            p {
+              margin: 0 0 10px 0;
+              color: #374151;
+
+              &:last-child {
+                margin-bottom: 0;
+              }
+
+              strong {
+                color: #1f2937;
+              }
+            }
+          }
+
+          .session-id {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-family: monospace;
+            margin: 0;
+          }
+        }
+      }
+
+      .expired-section {
+        display: flex;
+        justify-content: center;
+        padding: 40px 0;
+
+        .expired-animation {
+          text-align: center;
+          animation: fadeInUp 0.5s ease-out;
+
+          .expired-icon {
+            font-size: 4rem;
+            color: #f59e0b;
+            margin-bottom: 20px;
+          }
+
+          h3 {
+            margin: 0 0 10px 0;
+            color: #d97706;
+            font-size: 1.5rem;
+          }
+
+          p {
+            margin: 0;
+            color: #64748b;
+            font-size: 1.1rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Анимации
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+// Адаптивность
+@media (max-width: 768px) {
+  .qr-kiosk-container {
+    padding: 10px;
+
+    .qr-card {
+      max-width: 100%;
+
+      ::ng-deep .p-card-header {
+        .card-header {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+
+          h2 {
+            font-size: 1.3rem;
+          }
+        }
+      }
+
+      ::ng-deep .p-card-body {
+        padding: 20px;
+      }
+
+      ::ng-deep .p-card-footer {
+        .card-footer {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+      }
+    }
+
+    .qr-content {
+      .main-content {
+        .qr-section {
+          .qr-code-container {
+            .qr-code-image {
+              width: 250px;
+              height: 250px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

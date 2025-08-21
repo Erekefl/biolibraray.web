@@ -1,0 +1,60 @@
+<div class="qr-scanner-container">
+  <p-card styleClass="scanner-card">
+    <ng-template pTemplate="header">
+      <div class="card-header">
+        <h2>QR-Авторизация</h2>
+        <p>Отсканируйте QR-код или введите ID сессии</p>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="content">
+      <div class="scanner-content">
+        <div *ngIf="errorMessage" class="error-container">
+          <p-message severity="error" [text]="errorMessage"></p-message>
+        </div>
+
+        <div *ngIf="successMessage" class="success-container">
+          <p-message severity="success" [text]="successMessage"></p-message>
+        </div>
+
+        <div class="form-section">
+          <div class="input-group">
+            <label for="sessionId">ID сессии:</label>
+            <input 
+              id="sessionId"
+              type="text"
+              pInputText
+              [(ngModel)]="sessionId"
+              placeholder="Введите ID сессии из QR-кода"
+              (ngModelChange)="onSessionIdChange()"
+              [disabled]="isLoading"
+              class="session-input"
+            />
+          </div>
+
+          <div class="actions">
+            <p-button 
+              label="Авторизоваться" 
+              icon="pi pi-check" 
+              (onClick)="authorizeSession()"
+              [loading]="isLoading"
+              [disabled]="!sessionId.trim() || isLoading"
+              styleClass="authorize-btn">
+            </p-button>
+
+            <p-button 
+              label="Сканировать QR" 
+              icon="pi pi-camera" 
+              severity="secondary"
+              (onClick)="scanQRCode()"
+              [disabled]="isLoading"
+              styleClass="scan-btn">
+            </p-button>
+          </div>
+        </div>
+
+        
+      </div>
+    </ng-template>
+  </p-card>
+</div>

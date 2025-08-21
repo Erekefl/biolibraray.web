@@ -14,6 +14,11 @@ export class SideBarConstants {
         label: 'Users',
         icon: 'pi pi-users',
         routerLink: ['/user'],
+      },
+      {
+        label: 'QR Demo',
+        icon: 'pi pi-qrcode',
+        routerLink: ['/qr-demo'],
       }
     ];
   }
